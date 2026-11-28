@@ -231,6 +231,10 @@
           if (text) Module.printErr('[post-exception status] ' + text);
         };
       };
+      window.addEventListener("pageshow", () => {
+          document.querySelectorAll('input[type="checkbox"]')
+            .forEach(checkbox => { checkbox.checked = false; });
+      });
 
       function setTwoPlayerMode(v) {
           if( null != wasm_set_two_player ) {
