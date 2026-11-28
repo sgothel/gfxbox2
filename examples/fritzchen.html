@@ -105,6 +105,7 @@
     <span id='controls'>
       <span><input type="button" value="Start Audio" onclick="startAudio()"></span>
       <span><input type="button" value="Reset" onclick="resetGame()"></span>
+      <span><input type="checkbox" id="TwoPlayerMode" onclick="setTwoPlayerMode(this.checked)">two-player</span>
       <span><input type="checkbox" id="DebugGfx" onclick="setDebugGfx(this.checked)">dbg-gfx</span>
       <span><input type="number" id="SetFPS" min="0" max="60" step="10" value="0" style="width: 3em;" onchange="setForcedFPS(this.value)"/>fps</span>
     </span>
@@ -122,7 +123,7 @@
         <table>
         <tr>
             <th>Actor</th>
-            <th>Left, Right, Up &amp; Down</th>
+            <th>Up, Left, Down &amp; Right</th>
             <th>Run</th>
             <th>Ball</th>
             <th>Reset</th>
@@ -131,15 +132,15 @@
         <tr>
             <td>Fritzchen</td>
             <td>Cursor-Keys</td>
-            <td>R-Alt</td>
+            <td>R-Shift</td>
             <td>R-Control</td>
             <td>R</td>
             <td>P</td>
         </tr>
         <tr>
             <td>Erna</td>
-            <td>W, S, A &amp; D</td>
-            <td>L-Alt</td>
+            <td>W, A, S, &amp; D</td>
+            <td>L-Shift</td>
             <td>L-Control</td>
             <td>R</td>
             <td>P</td>
@@ -155,12 +156,13 @@
       var statusElement = document.getElementById('status');
       var progressElement = document.getElementById('progress');
       var spinnerElement = document.getElementById('spinner');
-      var wasm_set_debug_gfx;
+      var wasm_set_two_player, wasm_set_debug_gfx;
       var wasm_start_audio, wasm_reset_game;
       var wasm_set_game_fps, wasm_set_window_size;
 
       var Module = {
         onRuntimeInitialized: function() {
+            wasm_set_two_player = Module.cwrap('set_two_player', 'null', ['boolean']);
             wasm_set_debug_gfx = Module.cwrap('set_debug_gfx', 'null', ['boolean']);
             wasm_set_game_fps = Module.cwrap('set_game_fps', 'null', ['number'])
             wasm_set_window_size = Module.cwrap('set_window_size', 'null', ['number', 'number']);
@@ -230,6 +232,11 @@
         };
       };
 
+      function setTwoPlayerMode(v) {
+          if( null != wasm_set_two_player ) {
+              wasm_set_two_player(v);
+          }
+      }
       function setDebugGfx(v) {
           if( null != wasm_set_debug_gfx ) {
               wasm_set_debug_gfx(v);

@@ -1146,6 +1146,7 @@ static void reset_all() noexcept {
         EMSCRIPTEN_KEEPALIVE void reset_game() noexcept { reset_all(); }
         EMSCRIPTEN_KEEPALIVE void start_audio() noexcept { init_audio(); reset_game(); }
         EMSCRIPTEN_KEEPALIVE void set_game_fps(int v) noexcept { pixel::set_gpu_forced_fps(v); reset_game(); }
+        EMSCRIPTEN_KEEPALIVE void set_two_player(bool v) noexcept { two_player = v; reset_game(); }
         EMSCRIPTEN_KEEPALIVE void set_debug_gfx(bool v) noexcept { debug_gfx1 = v; }
     }
 #endif
@@ -1184,9 +1185,9 @@ void mainloop() {
         } else if (event.released_and_clr(pixel::input_event_type_t::P1_ACTION4)) {
             fritzchen.throwBall();
         }
-        if (event.pressed(pixel::input_event_type_t::P1_ACTION3)) {
+        if (event.pressed(pixel::input_event_type_t::P1_ACTION1)) {
             fritzchen.setRun(true);
-        } else if (event.released_and_clr(pixel::input_event_type_t::P1_ACTION3)) {
+        } else if (event.released_and_clr(pixel::input_event_type_t::P1_ACTION1)) {
             fritzchen.setRun(false);
         }
 
@@ -1194,9 +1195,9 @@ void mainloop() {
             if (event.released_and_clr(pixel::input_event_type_t::P2_ACTION2)) {
                 erna.throwBall();
             }
-            if (event.pressed(pixel::input_event_type_t::P2_ACTION3)) {
+            if (event.pressed(pixel::input_event_type_t::P2_ACTION1)) {
                 erna.setRun(true);
-            } else if (event.released_and_clr(pixel::input_event_type_t::P2_ACTION3)) {
+            } else if (event.released_and_clr(pixel::input_event_type_t::P2_ACTION1)) {
                 erna.setRun(false);
             }
         }
