@@ -532,7 +532,7 @@ struct spos_t {
         return step(dir, d);
     }
 
-    bool is_legal_pos(size_t x, size_t y) const noexcept {
+    bool is_illegal_pos(size_t x, size_t y) const noexcept {
         if (maze.hasWall(x, y)) {
             return true;
         }
@@ -572,7 +572,7 @@ struct spos_t {
             case direction_t::DOWN:
                 xi2 = round_center(x2, d.x);
                 yi2 = (size_t)y2;
-                if (is_legal_pos(xi2, yi2)) {
+                if (is_illegal_pos(xi2, yi2)) {
                     const float frac = y1 - std::trunc(y1);
                     if (0.0f < frac && frac < 0.5f) {
                         d.y = -frac; // round-down to center
@@ -584,7 +584,7 @@ struct spos_t {
             case direction_t::LEFT:
                 yi2 = round_center(y2, d.y);
                 xi2 = (size_t)x2;
-                if (is_legal_pos(xi2, yi2)) {
+                if (is_illegal_pos(xi2, yi2)) {
                     const float frac = x1 - std::trunc(x1);
                     if (0.0f < frac && frac < 0.5f) {
                         d.x = -frac; // round-down to center
@@ -596,7 +596,7 @@ struct spos_t {
             case direction_t::RIGHT:
                 yi2 = round_center(y2, d.y);
                 xi2 = (size_t)std::ceil(x2);
-                if (is_legal_pos(xi2, yi2)) {
+                if (is_illegal_pos(xi2, yi2)) {
                     const float frac = x1 - std::trunc(x1);
                     if (0.5f < frac) {
                         d.x = 1 - frac; // round-up to center
@@ -609,7 +609,7 @@ struct spos_t {
             default:
                 xi2 = round_center(x2, d.x);
                 yi2 = (size_t)std::ceil(y2);
-                if (is_legal_pos(xi2, yi2)) {
+                if (is_illegal_pos(xi2, yi2)) {
                     const float frac = y1 - std::trunc(y1);
                     if (0.5f < frac) {
                         d.y = 1 - frac; // round-up to center
