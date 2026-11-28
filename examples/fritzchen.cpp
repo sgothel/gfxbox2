@@ -710,7 +710,7 @@ class Player {
         m_dir = start_dir;
         // move to start-position
         move(m_start - pos());
-        if (is_fritzchen()) {
+        if (is_fritzchen() && !two_player) {
             m_center.exclude.push_back(maze.home_ext);
         }
     }
