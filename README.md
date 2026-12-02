@@ -24,7 +24,7 @@ Optional WebAssembly (Wasm) builds with SDL2 via [emscripten](https://emscripten
 * Our Games
   * [Canonball](https://jausoft.com/projects/gfxbox2/canonball.html)
   * [Car](https://jausoft.com/projects/gfxbox2/car.html) - ([readme](examples/README.Car.html))
-  * [Fritzchen](https://jausoft.com/projects/gfxbox2/fritzchen.html)
+  * [Fritzchen](https://jausoft.com/projects/gfxbox2/fritzchen.html) - (readme [en](examples/README.Fritzchen.md), [de](examples/README.Fritzchen.de.md))
   * [Spacewars](https://jausoft.com/projects/gfxbox2/spacewars.html)
   * [Tic-tac-toe or 五子棋 (wu zi qi)](https://jausoft.com/projects/gfxbox2/tictactoe.html)
   * [Tron](https://jausoft.com/projects/gfxbox2/tron.html)
