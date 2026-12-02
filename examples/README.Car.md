@@ -9,10 +9,10 @@ Car is a game for two players. Each player has to drive a car.
  Curser-Down     | S               | Backward-Acceleration  |
  Curser-Left     | A               | Left-Turn              |
  Curser-Right    | D               | Right-Turn             |
- RShift          | LShift          | Brake                  |
- Return          | LCtr            | begin/end tunnel       |
- RAlt            | LAlt            | begin/end to fuel^     |
- RAlt            | LAlt            | begin/end to repair^^  |
+ R-Shift         | L-Shift         | Brake                  |
+ Return          | L-Ctr           | begin/end tunnel       |
+ R-Alt           | L-Alt           | begin/end to fuel^     |
+ R-Alt           | L-Alt           | begin/end to repair^^  |
 
 ^  only at the fuel station;
 ^^ only at the repair station;
