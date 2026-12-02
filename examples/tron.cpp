@@ -101,7 +101,7 @@ void mainloop() {
         }
 
         if(p1.velo < dbs){
-            if( p1.intersects(p2) ) {
+            if( p1.intersects0(p2) ) {
                 //     std::cout << "Crash P1: " << p1.toString() << std::endl;
                 p1.reset();
                 p2.reset();
@@ -117,7 +117,7 @@ void mainloop() {
         }
 
         if(p2.velo < dbs){
-            if( p2.intersects(p1) ) {
+            if( p2.intersects0(p1) ) {
                 //  std::cout << "Crash P2: " << p2.toString() << std::endl;
                 p2.reset();
                 p1.reset();
