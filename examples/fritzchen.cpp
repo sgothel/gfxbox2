@@ -1098,15 +1098,17 @@ static void erna_bot_tick(float dt) {
     }
 }
 
-static void two_player_score(float dt) noexcept {
+static void two_player_tick(float dt) noexcept {
     if (fritzchen.contains(erna.pos())) {
         audio_tic->play();
         if (tic_id == player_id_t::erna) {
             erna.score() += number(score_t::tic);
             tic_id = player_id_t::fritzchen;
+            erna_mode = strategy_t::escape;
         } else if (tic_id == player_id_t::fritzchen) {
             fritzchen.score() += number(score_t::tic);
             tic_id = player_id_t::erna;
+            erna_mode = strategy_t::chase;
         }
         two_player_to = number(strategy_duration_t::chase);
         fritzchen.setPos(maze.fritzchen_start);
@@ -1118,8 +1120,10 @@ static void two_player_score(float dt) noexcept {
         two_player_to = number(strategy_duration_t::chase);
         if (tic_id == player_id_t::erna) {
             tic_id = player_id_t::fritzchen;
+            erna_mode = strategy_t::escape;
         } else if (tic_id == player_id_t::fritzchen) {
             tic_id = player_id_t::erna;
+            erna_mode = strategy_t::chase;
         }
     }
 }
@@ -1275,7 +1279,7 @@ void mainloop() {
                 erna.setVelo(0);
             }
             erna.tick(dt);
-            two_player_score(dt);
+            two_player_tick(dt);
         } else {
             erna_bot_tick(dt);
         }
